@@ -1,0 +1,7 @@
+﻿<Project Sdk="Microsoft.NET.Sdk"> <!-- Объявляет проект как библиотеку классов .NET. -->
+  <PropertyGroup> <!-- Группирует общие настройки проекта. -->
+    <TargetFramework>net8.0</TargetFramework> <!-- Выбирает целевую платформу .NET 8. -->
+    <ImplicitUsings>enable</ImplicitUsings> <!-- Подключает стандартные пространства имён автоматически. -->
+    <Nullable>enable</Nullable> <!-- Включает проверки nullable-ссылок компилятором. -->
+  </PropertyGroup> <!-- Завершает группу настроек проекта. -->
+</Project> <!-- Завершает файл проекта библиотеки. -->

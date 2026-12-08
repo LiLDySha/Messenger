@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+	<!-- Объявляет проект как веб-приложение ASP.NET Core. -->
+	<PropertyGroup>
+		<!-- Начинает группу основных настроек проекта. -->
+		<TargetFramework>net8.0</TargetFramework>
+		<!-- Указывает целевую платформу .NET 8. -->
+		<Nullable>enable</Nullable>
+		<!-- Включает проверки nullable-ссылок компилятором. -->
+		<ImplicitUsings>enable</ImplicitUsings>
+		<!-- Подключает стандартные пространства имён автоматически. -->
+	</PropertyGroup>
+	<ItemGroup>
+	  <Content Include="css\site.css" />
+	</ItemGroup>
+	<!-- Завершает группу основных настроек проекта. -->
+	<ItemGroup>
+		<!-- Начинает группу ссылок и пакетов проекта. -->
+		<ProjectReference Include="..\Messenger.Shared\Messenger.Shared.csproj" />
+		<!-- Подключает библиотеку Messenger.Shared к серверу. -->
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="8.0.22" />
+		<!-- Подключает провайдер SQLite для EF Core. -->
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.22">
+			<!-- Подключает инструменты EF Core для создания миграций. -->
+			<PrivateAssets>all</PrivateAssets>
+			<!-- Не распространяет Design-пакет как зависимость проекта. -->
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+			<!-- Указывает, какие ресурсы Design-пакета доступны проекту. -->
+		</PackageReference>
+		<!-- Завершает ссылку на пакет Design. -->
+	</ItemGroup>
+	<!-- Завершает группу ссылок и пакетов. -->
+</Project>
+<!-- Завершает единственный корневой элемент файла проекта. -->

@@ -1,0 +1,78 @@
+﻿<!doctype html>
+ <!-- Объявляет документ как HTML5-страницу. -->
+<html lang="ru">
+ <!-- Указывает язык содержимого страницы. -->
+<head>
+    <!-- Начинает раздел настроек документа. -->
+    <meta charset="utf-8"> <!-- Задаёт кодировку UTF-8 для русского текста. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- Настраивает масштаб страницы для мобильных экранов. -->
+    <title>Messenger</title> <!-- Задаёт название вкладки браузера. -->
+    <link rel="stylesheet" href="/css/site.css"> <!-- Подключает стили веб-клиента. -->
+</head> <!-- Завершает раздел настроек документа. -->
+<body>
+    <!-- Начинает видимое содержимое страницы. -->
+    <main class="page">
+        <!-- Создаёт основной контейнер приложения. -->
+        <section id="auth-view" class="panel auth-panel">
+            <!-- Создаёт экран регистрации и входа. -->
+            <h1>Messenger</h1> <!-- Показывает название приложения. -->
+            <div class="tabs">
+                <!-- Группирует кнопки переключения форм. -->
+                <button id="show-login" type="button">Войти</button> <!-- Показывает форму входа. -->
+                <button id="show-register" type="button" class="secondary-button">Регистрация</button> <!-- Показывает форму регистрации. -->
+            </div> <!-- Завершает переключатель форм. -->
+            <form id="auth-form">
+                <!-- Создаёт форму входа или регистрации. -->
+                <label for="user-name">Логин</label> <!-- Подписывает поле логина. -->
+                <input id="user-name" name="userName" maxlength="32" autocomplete="username" required> <!-- Принимает имя пользователя. -->
+                <label for="password">Пароль</label> <!-- Подписывает поле пароля. -->
+                <input id="password" name="password" type="password" autocomplete="current-password" required> <!-- Принимает пароль пользователя. -->
+                <button id="auth-submit" type="submit">Войти</button> <!-- Отправляет текущую форму на сервер. -->
+            </form> <!-- Завершает форму входа или регистрации. -->
+            <p id="auth-status" class="status" role="status"></p> <!-- Показывает результат входа или ошибку. -->
+        </section> <!-- Завершает экран авторизации. -->
+        <section id="chat-view" class="panel chat-panel hidden">
+            <!-- Создаёт экран чата, скрытый до входа. -->
+            <header class="chat-header">
+                <!-- Создаёт заголовок и строку состояния чата. -->
+                <div>
+                    <!-- Группирует название чата и состояние соединения. -->
+                    <h1>Messenger</h1> <!-- Показывает название приложения в чате. -->
+                    <p id="connection-status" class="status">Не подключено</p> <!-- Показывает состояние WebSocket-соединения. -->
+                </div> <!-- Завершает группу заголовка и состояния. -->
+                <button id="logout-button" type="button" class="secondary-button">Выйти</button> <!-- Завершает сеанс пользователя. -->
+            </header> <!-- Завершает заголовок чата. -->
+            <div class="chat-layout">
+                <!-- Размещает список разговоров рядом с перепиской. -->
+                <aside class="sidebar">
+                    <!-- Создаёт боковую панель разговоров. -->
+                    <h2>Разговоры</h2> <!-- Подписывает список разговоров. -->
+                    <input id="user-search" type="search" maxlength="32" placeholder="Найти пользователя" aria-label="Поиск пользователей"> <!-- Принимает строку поиска пользователя. -->
+                    <button id="common-chat-button" type="button" class="conversation-button active">Общий чат</button> <!-- Выбирает общий чат. -->
+                    <ul id="users-list" class="users-list"></ul> <!-- Показывает пользователей для личных диалогов. -->
+                </aside> <!-- Завершает боковую панель разговоров. -->
+                <section class="conversation">
+                    <!-- Создаёт область выбранной переписки. -->
+                    <h2 id="conversation-title">Общий чат</h2> <!-- Показывает название выбранной переписки. -->
+                    <form id="message-search-form" class="message-search-form">
+                        <!-- Создаёт форму поиска по текущей переписке. -->
+                        <input id="message-search-input" type="search" maxlength="100" placeholder="Найти сообщение" aria-label="Поиск сообщений"> <!-- Принимает поисковую фразу. -->
+                        <button type="submit" class="secondary-button">Найти</button> <!-- Отправляет запрос поиска. -->
+                        <button id="clear-search-button" type="button" class="secondary-button">Показать чат</button> <!-- Возвращает обычную историю переписки. -->
+                    </form> <!-- Завершает форму поиска сообщений. -->
+                    <button id="load-older-button" type="button" class="secondary-button hidden">Загрузить раньше</button> <!-- Запрашивает более старую страницу сообщений. -->
+                    <ol id="messages-list" class="messages-list" aria-live="polite"></ol> <!-- Показывает сообщения и сообщает скринридеру об обновлениях. -->
+                    <form id="message-form" class="message-form">
+                        <!-- Создаёт форму отправки сообщения. -->
+                        <input id="message-input" maxlength="4000" autocomplete="off" placeholder="Введите сообщение" required> <!-- Принимает текст нового сообщения. -->
+                        <button id="send-button" type="submit" disabled>Отправить</button> <!-- Отправляет сообщение, когда WebSocket подключён. -->
+                    </form> <!-- Завершает форму отправки сообщения. -->
+                    <p id="chat-status" class="status" role="status"></p> <!-- Показывает ошибки загрузки истории и отправки сообщений. -->
+                    <p id="typing-status" class="status" aria-live="polite"></p> <!-- Показывает уведомление, что собеседник набирает текст. -->
+                </section> <!-- Завершает область переписки. -->
+            </div> <!-- Завершает компоновку чата. -->
+        </section> <!-- Завершает экран чата. -->
+    </main> <!-- Завершает основной контейнер приложения. -->
+    <script type="module" src="/js/app.js"></script> <!-- Подключает JavaScript-клиент с поддержкой модулей. -->
+</body> <!-- Завершает видимое содержимое страницы. -->
+</html> <!-- Завершает HTML-документ. -->
